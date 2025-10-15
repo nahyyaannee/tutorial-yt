@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Online Auction System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Online Auction System</h2>
+        <form method="post" action="/role">
+            <fieldset>
+                <legend>Select your role:</legend>
+                <input type="radio" id="buyer" name="role" value="buyer" required>
+                <label for="buyer">Buyer</label>
+                <input type="radio" id="seller" name="role" value="seller">
+                <label for="seller">Seller</label>
+            </fieldset>
+            <button type="submit">Continue</button>
+        </form>
+        <div th:if="${error}" style="color:red;">
+            <p th:text="${error}"></p>
+        </div>
+        <h3>Product List</h3>
+        <!-- Product list will be rendered here -->
+        <div id="product-list">
+            <!-- Example static product -->
+            <div class="product">
+                <h4>Sample Product</h4>
+                <p>Description of the product.</p>
+                <p>Current Bid: $100</p>
+                <button>Bid</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

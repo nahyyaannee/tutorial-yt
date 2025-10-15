@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buyer Panel - Online Auction System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Buyer Panel</h2>
+        <h3>Product List</h3>
+        <div id="product-list">
+            <th:block th:each="product : ${products}">
+                <div class="product">
+                    <h4 th:text="${product.name}"></h4>
+                    <p th:text="${product.description}"></p>
+                    <form method="post" action="/buyer/bid">
+                        <input type="hidden" name="productId" th:value="${product.id}" />
+                        <label for="amount">Your Bid:</label>
+                        <input type="number" id="amount" name="amount" step="0.01" required>
+                        <button type="submit">Place Bid</button>
+                    </form>
+                    <p>Current Highest Bid: <span th:text="${#numbers.formatDecimal(product.startingBid, 1, 'COMMA', 2, 'POINT')}"></span></p>
+                </div>
+            </th:block>
+        </div>
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <div th:if="${success}" class="success" th:text="${success}"></div>
+    </div>
+</body>
+</html>

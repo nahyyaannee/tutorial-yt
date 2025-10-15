@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction - Online Auction System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Transaction Confirmation</h2>
+        <div th:if="${transaction}">
+            <p>Product: <span th:text="${transaction.product.name}"></span></p>
+            <p>Buyer: <span th:text="${transaction.buyer.username}"></span></p>
+            <p>Final Amount: <span th:text="${transaction.finalAmount}"></span></p>
+            <form method="post" action="/transaction/confirm">
+                <input type="hidden" name="transactionId" th:value="${transaction.id}" />
+                <label for="otp">Enter OTP sent to your email:</label>
+                <input type="text" id="otp" name="otp" required>
+                <button type="submit">Confirm Transaction</button>
+            </form>
+        </div>
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <div th:if="${success}" class="success" th:text="${success}"></div>
+    </div>
+</body>
+</html>

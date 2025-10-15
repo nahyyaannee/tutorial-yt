@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Panel - Online Auction System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Seller Panel</h2>
+        <form method="post" action="/seller/add">
+            <label for="name">Product Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description" required>
+            <label for="startingBid">Starting Bid:</label>
+            <input type="number" id="startingBid" name="startingBid" step="0.01" required>
+            <label for="imageUrl">Image URL:</label>
+            <input type="text" id="imageUrl" name="imageUrl">
+            <button type="submit">Add Product</button>
+        </form>
+        <h3>Product List</h3>
+        <div id="product-list">
+            <!-- Products will be rendered here by backend -->
+            <th:block th:each="product : ${products}">
+                <div class="product">
+                    <h4 th:text="${product.name}"></h4>
+                    <p th:text="${product.description}"></p>
+                    <p>Starting Bid: <span th:text="${product.startingBid}"></span></p>
+                    <img th:if="${product.imageUrl}" th:src="${product.imageUrl}" alt="Product Image" style="max-width:100px;">
+                </div>
+            </th:block>
+        </div>
+    </div>
+</body>
+</html>

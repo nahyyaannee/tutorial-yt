@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Online Auction System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Panel</h2>
+        <h3>Users</h3>
+        <div id="user-list">
+            <th:block th:each="user : ${users}">
+                <div class="user">
+                    <p>Username: <span th:text="${user.username}"></span></p>
+                    <p>Email: <span th:text="${user.email}"></span></p>
+                </div>
+            </th:block>
+        </div>
+        <h3>Products</h3>
+        <div id="product-list">
+            <th:block th:each="product : ${products}">
+                <div class="product">
+                    <h4 th:text="${product.name}"></h4>
+                    <p th:text="${product.description}"></p>
+                </div>
+            </th:block>
+        </div>
+        <h3>Bids</h3>
+        <div id="bid-list">
+            <th:block th:each="bid : ${bids}">
+                <div class="bid">
+                    <p>Product: <span th:text="${bid.product.name}"></span></p>
+                    <p>Bidder: <span th:text="${bid.user.username}"></span></p>
+                    <p>Amount: <span th:text="${bid.amount}"></span></p>
+                </div>
+            </th:block>
+        </div>
+    </div>
+</body>
+</html>
